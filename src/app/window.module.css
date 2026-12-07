@@ -1,0 +1,11 @@
+:global(#root).desktop {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.titleBar > button {
+  flex: 0 0 46px;
+}
+
+.titleBar > :global(.crumb) {
+  min-width: 0;
+}

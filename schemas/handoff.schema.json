@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "summary", "files", "handoffs"],
+  "properties": {
+    "status": { "enum": ["done", "blocked", "failed"] },
+    "summary": { "type": "string", "maxLength": 300 },
+    "files": { "type": "array", "items": { "type": "string" } },
+    "handoffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["to", "kind", "task", "files"],
+        "properties": {
+          "to": { "type": "string" },
+          "kind": { "enum": ["delegate", "handoff", "review", "rework"] },
+          "task": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

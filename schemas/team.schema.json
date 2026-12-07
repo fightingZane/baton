@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "entry", "members", "edges", "guard"],
+  "properties": {
+    "version": { "const": 1 },
+    "entry": { "$ref": "#/$defs/id" },
+    "members": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/member" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } },
+    "guard": { "$ref": "#/$defs/guard" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$" },
+    "text": { "type": "string", "pattern": "\\S" },
+    "strings": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+    "positiveInteger": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "vendor", "model", "effort", "role", "prompt", "perm", "scope", "deny", "tools", "cmds", "pass", "resume", "reviewFirst", "limits", "pos"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "vendor": { "enum": ["claude", "codex", "gemini"] },
+        "model": { "$ref": "#/$defs/text" },
+        "effort": { "enum": ["low", "medium", "high", "xhigh"] },
+        "role": { "type": "string" },
+        "prompt": { "type": "string" },
+        "perm": { "enum": ["ro", "ws", "full"] },
+        "scope": { "$ref": "#/$defs/strings" },
+        "deny": { "$ref": "#/$defs/strings" },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["Read", "Grep", "Glob", "Edit", "Write", "Bash", "WebSearch", "WebFetch", "MCP"] }
+        },
+        "cmds": { "$ref": "#/$defs/strings" },
+        "pass": { "enum": ["sum", "diff", "full"] },
+        "resume": { "type": "boolean" },
+        "reviewFirst": { "type": "boolean" },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minutes", "budgetK", "onLimit"],
+          "properties": {
+            "minutes": { "$ref": "#/$defs/positiveInteger" },
+            "budgetK": { "$ref": "#/$defs/positiveInteger" },
+            "onLimit": { "enum": ["back", "ask", "cheap"] }
+          }
+        },
+        "pos": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "kind"],
+      "properties": {
+        "from": { "$ref": "#/$defs/id" },
+        "to": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["delegate", "handoff", "review", "rework"] }
+      }
+    },
+    "guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxHandoffs", "maxMinutes", "pingPong", "confirmMerge", "worktree"],
+      "properties": {
+        "maxHandoffs": { "$ref": "#/$defs/positiveInteger" },
+        "maxMinutes": { "$ref": "#/$defs/positiveInteger" },
+        "pingPong": { "$ref": "#/$defs/positiveInteger" },
+        "confirmMerge": { "type": "boolean" },
+        "worktree": { "type": "boolean" }
+      }
+    }
+  }
+}

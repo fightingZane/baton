@@ -1,0 +1,39 @@
+.stage :global(.react-flow) {
+  background: transparent;
+}
+
+.node:global(.node) {
+  position: relative;
+  cursor: default;
+}
+
+.editable:global(.node) {
+  cursor: grab;
+}
+
+.editable:global(.node.drag) {
+  cursor: grabbing;
+}
+
+.connectable:global(.react-flow__handle) {
+  opacity: 0;
+  background: var(--accent);
+  border-color: var(--card);
+}
+
+.editable:hover .connectable,
+.editable:focus-within .connectable,
+:global(.react-flow.connecting) .connectable {
+  opacity: 1;
+}
+
+.handle:global(.react-flow__handle) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage :global(.react-flow__node:focus-visible),
+.stage :global(.react-flow__edge:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
